@@ -1,4 +1,4 @@
-﻿/* WebGIS Agropolitan Sapi Perah Batuâ€“Pujon â€” app.js (tanpa build tool) */
+/* WebGIS Agropolitan Sapi Perah Batu–Pujon — app.js (tanpa build tool) */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -40,12 +40,18 @@ const NET = {
 const SWP_COL = {'SWP I': '#9e9e9e', 'SWP II': '#a1887f', 'SWP III': '#90a4ae', 'SWP IV': '#bcaaa4'};
 
 /* ---------------- map helpers ---------------- */
-function baseStyle() {
-  return {version: 8, sources: {}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#f4f1ea'}}]};
+function baseStyle(osm) {
+  const s = {version: 8, sources: {}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#f4f1ea'}}]};
+  if (osm) {
+    s.sources.osm = {type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'};
+    s.layers.push({id: 'osm', type: 'raster', source: 'osm', paint: {'raster-saturation': -0.3}});
+  }
+  return s;
 }
-function mkMap(el) {
+function mkMap(el, osm = false) {
   const m = new maplibregl.Map({
-    container: el, style: baseStyle(), bounds: BOUNDS, fitBoundsOptions: {padding: 24},
+    container: el, style: baseStyle(osm), bounds: BOUNDS, fitBoundsOptions: {padding: 24},
     attributionControl: {compact: true, customAttribution: 'Data: pipeline studio Skenario A'},
     cooperativeGestures: isTouch, maxPitch: 70, dragRotate: true, pitchWithRotate: true
   });
@@ -97,31 +103,33 @@ function set3D(map, on, polaLayers, restore) {
     if (!map.getSource('esri')) {
       map.addSource('esri', {type: 'raster', tiles: [ESRI], tileSize: 256, maxzoom: 19, attribution: 'Esri, Maxar, Earthstar Geographics'});
       map.addSource('dem', {type: 'raster-dem', tiles: [DEM], encoding: 'terrarium', tileSize: 256, maxzoom: 15, attribution: 'Relief: AWS Terrain Tiles'});
-      const first = map.getStyle().layers.find(l => l.id !== 'bg');
+      const first = map.getStyle().layers.find(l => l.id !== 'bg' && l.id !== 'osm');
       map.addLayer({id: 'esri', type: 'raster', source: 'esri'}, first && first.id);
     }
     map.setLayoutProperty('esri', 'visibility', 'visible');
+    if (map.getLayer('osm')) map.setLayoutProperty('osm', 'visibility', 'none');
     map.setTerrain({source: 'dem', exaggeration: 1.5});
     polaLayers.forEach(l => map.getLayer(l) && map.setPaintProperty(l, 'fill-opacity', 0.35));
     map.easeTo({pitch: 60, bearing: -20, duration: reduced ? 0 : 1600});
   } else {
     map.setTerrain(null);
     if (map.getLayer('esri')) map.setLayoutProperty('esri', 'visibility', 'none');
+    if (map.getLayer('osm')) map.setLayoutProperty('osm', 'visibility', 'visible');
     restore();
     map.easeTo({pitch: 0, bearing: 0, duration: reduced ? 0 : 800});
   }
 }
 
 /* ---------------- info peta ---------------- */
-const lgPoly = (k) => `<div class="lg"><i style="background:${colorOf(k)}"></i>${esc(k)} â€“ ${esc(namaOf(k))}</div>`;
+const lgPoly = (k) => `<div class="lg"><i style="background:${colorOf(k)}"></i>${esc(k)} – ${esc(namaOf(k))}</div>`;
 const lgBase = () => `<h4>Unsur dasar</h4><div class="lg"><i class="ln" style="border-top-color:#111"></i>Batas wilayah studi</div><div class="lg"><i class="dash" style="border-top-color:#3a3a3a"></i>Batas kecamatan (indikatif)</div>`;
 function lgPola(codes, hz = true) {
   const kab = S.legend['Kabupaten Malang'].filter(c => codes.has(c)), kota = S.legend['Kota Batu'].filter(c => codes.has(c));
-  return `<h4>Pola ruang â€“ Kab. Malang (Tab. IV.4)</h4>${kab.map(lgPoly).join('')}<h4>Pola ruang â€“ Kota Batu (Tab. IV.6)</h4>${kota.map(lgPoly).join('')}` +
+  return `<h4>Pola ruang – Kab. Malang (Tab. IV.4)</h4>${kab.map(lgPoly).join('')}<h4>Pola ruang – Kota Batu (Tab. IV.6)</h4>${kota.map(lgPoly).join('')}` +
     (hz ? `<div class="lg"><i class="hz"></i>Holding zone</div>` : '');
 }
 const LOCMAP = () => {
-  // kotak sederhana Jawa Timur (lon 110.9â€“114.6, lat -8.8â€“ -6.8) + posisi wilayah studi
+  // kotak sederhana Jawa Timur (lon 110.9–114.6, lat -8.8– -6.8) + posisi wilayah studi
   const X = x => (x - 110.9) / 3.7 * 116 + 2, Y = y => (-6.8 - y) / 2.0 * 62 + 2;
   const [a, b, c, d] = S.bounds;
   return `<svg class="locmap" viewBox="0 0 120 70"><rect x="2" y="2" width="116" height="62" fill="#eef3e6" stroke="#555"/><text x="60" y="38" font-size="9" text-anchor="middle" fill="#555" font-family="Arial">Jawa Timur</text>
@@ -143,9 +151,10 @@ function buildInfo(key, map, title, legend, source) {
   map.on('rotate', () => north.style.transform = `rotate(${-map.getBearing()}deg)`);
 }
 const SRC_POLA = 'Pola ruang berlaku: GDB RTRW Kab. Malang 2024 (1:50.000) dan SHP Kota Batu 2019 (1:25.000, sementara); rencana 2036: pipeline studio Skenario A (2026).';
-const SRC_STR = 'Jaringan & sarana: Studio Perencanaan Wilayah 2026 (turunan jaringan jalan OSM); pola ruang 2036: pipeline studio Skenario A.';
+const SRC_STR = 'Jaringan & sarana: Studio Perencanaan Wilayah 2026 (turunan jaringan jalan OSM); pola ruang 2036: pipeline studio Skenario A. Peta dasar: © OpenStreetMap contributors.';
+const SRC_OSM = ' Peta dasar: © OpenStreetMap contributors.';
 
-/* ---------------- map manager (â‰¤2 WebGL) ---------------- */
+/* ---------------- map manager (≤2 WebGL) ---------------- */
 const maps = {}; // key -> {list:[map], el}
 const builders = {};
 const near = {};
@@ -195,7 +204,7 @@ function setSwipe(v) {
   $('#swipe-line').style.left = v + '%'; $('#swipe').value = v;
 }
 builders.pr = () => {
-  mapL = mkMap('map-l'); mapR = mkMap('map-r'); pr3d = false; $('#btn-3d-pr').classList.remove('on');
+  mapL = mkMap('map-l', true); mapR = mkMap('map-r', true); pr3d = false; $('#btn-3d-pr').classList.remove('on');
   let lock = false;
   const sync = (a, b) => a.on('move', () => { if (lock) return; lock = true; b.jumpTo({center: a.getCenter(), zoom: a.getZoom(), bearing: a.getBearing(), pitch: a.getPitch()}); lock = false; });
   sync(mapL, mapR); sync(mapR, mapL);
@@ -207,7 +216,7 @@ builders.pr = () => {
     m.on('click', e => prClick(e.point));
     m.on('mousemove', e => { const f = mapR.getLayer('pola-fill') && mapR.queryRenderedFeatures(e.point, {layers: ['pola-fill']}); m.getCanvas().style.cursor = f && f.length ? 'pointer' : ''; });
   });
-  buildInfo('pr', mapR, 'Peta Perbandingan Pola Ruang Berlaku dan Rencana 2036', lgBase() + lgPola(new Set([...S.legend['Kabupaten Malang'], ...S.legend['Kota Batu']])), SRC_POLA);
+  buildInfo('pr', mapR, 'Peta Perbandingan Pola Ruang Berlaku dan Rencana 2036', lgBase() + lgPola(new Set([...S.legend['Kabupaten Malang'], ...S.legend['Kota Batu']])), SRC_POLA + SRC_OSM);
   setSwipe(state.swipe);
   return [mapL, mapR];
 };
@@ -229,21 +238,21 @@ function showCard(p) {
   if (+p.BERUBAH === 1) {
     const us = p.KODKWS_USULAN || p.KODKWS, to = us.split('/').pop();
     const sem = /sementara/i.test(p.STATUS_LANDASAN || '');
-    h = `<div class="pc-head">${sw(p.KODKWS_SEMULA)} ${esc(p.KODKWS_SEMULA)} <span>â†’</span> ${sw(to, true)} ${esc(us)}</div>
-      <div style="font-size:13px;color:#555;margin-bottom:6px">${esc(namaOf(p.KODKWS_SEMULA))} â†’ ${esc(namaOf(to))} (holding zone)</div>
+    h = `<div class="pc-head">${sw(p.KODKWS_SEMULA)} ${esc(p.KODKWS_SEMULA)} <span>→</span> ${sw(to, true)} ${esc(us)}</div>
+      <div style="font-size:13px;color:#555;margin-bottom:6px">${esc(namaOf(p.KODKWS_SEMULA))} → ${esc(namaOf(to))} (holding zone)</div>
       <div class="pc-row"><b>Nama objek</b><span>${esc(p.NAMOBJ)}</span></div>
-      <div class="pc-row"><b>Paket Â· tahap</b><span><span class="tag">${esc(p.PAKET)}</span> ${esc(S.paket_label[p.PAKET] || '')} Â· tahap ${esc(p.TAHAP)}</span></div>
-      <div class="pc-row"><b>Luas Â· lokasi</b><span>${fmt(p.LUASHA, 2)} ha Â· ${esc(p.WADMKC)}<br>${esc(p.SWP)}</span></div>
+      <div class="pc-row"><b>Paket · tahap</b><span><span class="tag">${esc(p.PAKET)}</span> ${esc(S.paket_label[p.PAKET] || '')} · tahap ${esc(p.TAHAP)}</span></div>
+      <div class="pc-row"><b>Luas · lokasi</b><span>${fmt(p.LUASHA, 2)} ha · ${esc(p.WADMKC)}<br>${esc(p.SWP)}</span></div>
       <div class="pc-row"><b>Dasar regulasi</b><span>${esc(p.KRITERIA_REGULASI)}</span></div>
-      <div class="pc-row"><b>Bukti analisis</b><span>${esc(p.BUKTI_ANALISIS)}<br><i>AKL modus: ${esc(p.AKL_MODUS)} Â· C3 rerata: ${esc(p.C3_RERATA)}</i></span></div>
+      <div class="pc-row"><b>Bukti analisis</b><span>${esc(p.BUKTI_ANALISIS)}<br><i>AKL modus: ${esc(p.AKL_MODUS)} · C3 rerata: ${esc(p.C3_RERATA)}</i></span></div>
       <div class="pc-row"><b>Fakta</b><span>${esc(p.FAKTA_PENDUKUNG)}</span></div>
       <div class="pc-row"><b>Status</b><span>${sem ? '<span class="tag sem">SEMENTARA</span> ' : ''}${esc(p.STATUS_LANDASAN)}</span></div>`;
   } else {
     const k = p.KODKWS;
     h = `<div class="pc-head">${sw(k)} ${esc(k)}</div>
-      <p class="pc-same"><b>Tetap sesuai RTRW</b> â€“ ${esc(namaOf(k))}${k.includes('*') ? ' <span class="tag sem">sementara</span>' : ''}</p>
+      <p class="pc-same"><b>Tetap sesuai RTRW</b> – ${esc(namaOf(k))}${k.includes('*') ? ' <span class="tag sem">sementara</span>' : ''}</p>
       <div class="pc-row"><b>Nama objek</b><span>${esc(p.NAMOBJ)}</span></div>
-      <div class="pc-row"><b>Luas Â· lokasi</b><span>${fmt(p.LUASHA, 2)} ha Â· ${esc(p.WADMKC)}</span></div>
+      <div class="pc-row"><b>Luas · lokasi</b><span>${fmt(p.LUASHA, 2)} ha · ${esc(p.WADMKC)}</span></div>
       <div class="pc-row"><b>KP2B</b><span>${esc(p.KP2B_2)}</span></div>
       <div class="pc-row"><b>Rawan bencana</b><span>${esc(p.KRB_03)}</span></div>`;
   }
@@ -353,7 +362,7 @@ async function stLayer(key, on) {
 }
 function stFilter() { if (mapST?.getLayer('sarana')) mapST.setFilter('sarana', ['in', ['get', 'KELAS'], ['literal', [...state.stKelas]]]); }
 builders.st = () => {
-  const m = mapST = mkMap('map-st'); st3d = false; $('#btn-3d-st').classList.remove('on'); $('#btn-3d-st').textContent = 'Pratinjau 3D satelit';
+  const m = mapST = mkMap('map-st', true); st3d = false; $('#btn-3d-st').classList.remove('on'); $('#btn-3d-st').textContent = 'Pratinjau 3D satelit';
   m.on('load', async () => {
     if (!(await addPola(m, 'r36', $('#st-op').value / 100) && await addBase(m))) return;
     const sar = await J('sarana.geojson'); if (gone(m)) return;
@@ -376,9 +385,9 @@ builders.st = () => {
   m.on('mousemove', e => { const l = ['sarana', 'net-jalan'].filter(x => m.getLayer(x)); m.getCanvas().style.cursor = l.length && m.queryRenderedFeatures(e.point, {layers: l}).length ? 'pointer' : ''; });
   const codes = new Set([...S.legend['Kabupaten Malang'], ...S.legend['Kota Batu']]);
   buildInfo('st', m, 'Peta Struktur Ruang Usulan Studio (Turunan Jaringan Jalan)',
-    lgBase() + `<h4>Titik â€“ sarana</h4>${Object.entries(SAR_COL).map(([k, c]) => `<div class="lg"><i class="pt" style="background:${c}"></i>${esc(k)}</div>`).join('')}
-    <h4>Garis â€“ jaringan jalan (Tab. VII.11)</h4>${Object.entries(P.jalan).filter(([k]) => k !== 'Lokal Primer').map(([k, c]) => `<div class="lg"><i class="ln" style="border-top-color:${c}"></i>${esc(k)}</div>`).join('')}
-    <h4>Garis â€“ utilitas</h4>${Object.entries(NET).map(([k, n]) => `<div class="lg"><i class="${n.d ? 'dash' : 'ln'}" style="border-top-color:${n.c}"></i>${esc(n.t)}</div>`).join('')}` +
+    lgBase() + `<h4>Titik – sarana</h4>${Object.entries(SAR_COL).map(([k, c]) => `<div class="lg"><i class="pt" style="background:${c}"></i>${esc(k)}</div>`).join('')}
+    <h4>Garis – jaringan jalan (Tab. VII.11)</h4>${Object.entries(P.jalan).filter(([k]) => k !== 'Lokal Primer').map(([k, c]) => `<div class="lg"><i class="ln" style="border-top-color:${c}"></i>${esc(k)}</div>`).join('')}
+    <h4>Garis – utilitas</h4>${Object.entries(NET).map(([k, n]) => `<div class="lg"><i class="${n.d ? 'dash' : 'ln'}" style="border-top-color:${n.c}"></i>${esc(n.t)}</div>`).join('')}` +
     lgPola(codes), SRC_STR);
   return [m];
 };
@@ -426,14 +435,14 @@ builders.sw = () => {
     const f = m.queryRenderedFeatures(e.point, {layers: ['swp-pusat', 'swp-simpul', 'aliran', 'swp-fill'].filter(l => m.getLayer(l))})[0]; if (!f) return;
     const p = f.properties; let h;
     if (f.layer.id === 'swp-fill') h = `<b>${esc(p.NAMA_SWP)}</b><br>Pusat: ${esc(p.PUSAT)}<br>Fungsi: ${esc(p.FUNGSI_UTAMA)}<br>Luas: ${fmt(p.LUAS_HA, 1)} ha`;
-    else if (f.layer.id === 'aliran') h = `<b>Aliran susu</b><br>${esc(p.DARI)} â†’ ${esc(p.KE)}<br>Â± ${fmt(p.JARAK_M / 1000, 1)} km (garis lurus)`;
-    else h = `<b>${esc(p.PUSAT)}</b><br>${f.layer.id === 'swp-pusat' ? 'Pusat SWP' : 'Simpul susu'} Â· ${esc(p.NAMA_SWP)}${p.LOKASI ? '<br>Lokasi: ' + esc(p.LOKASI) : ''}`;
+    else if (f.layer.id === 'aliran') h = `<b>Aliran susu</b><br>${esc(p.DARI)} → ${esc(p.KE)}<br>± ${fmt(p.JARAK_M / 1000, 1)} km (garis lurus)`;
+    else h = `<b>${esc(p.PUSAT)}</b><br>${f.layer.id === 'swp-pusat' ? 'Pusat SWP' : 'Simpul susu'} · ${esc(p.NAMA_SWP)}${p.LOKASI ? '<br>Lokasi: ' + esc(p.LOKASI) : ''}`;
     pop.setLngLat(e.lngLat).setHTML(h).addTo(m);
   });
   buildInfo('sw', m, 'Peta SWP Agropolitan Sapi Perah (Hipotesis)',
     lgBase() + `<h4>Titik</h4><div class="lg"><i class="pt" style="background:#212121"></i>Pusat SWP</div><div class="lg"><i class="pt" style="background:#1565c0"></i>Simpul susu</div>
     <h4>Garis</h4><div class="lg"><i class="dash" style="border-top-color:#1a237e;border-top-width:3px"></i>Aliran susu ke koperasi/pengolahan terdekat</div><div class="lg"><i class="dash" style="border-top-color:#37474f"></i>Batas SWP (hipotesis, batas kecamatan)</div>
-    <h4>Poligon â€“ fungsi SWP</h4>${Object.entries(SWP_COL).map(([k, c]) => `<div class="lg"><i style="background:${c};opacity:.6"></i>${esc(k)}</div>`).join('')}`,
+    <h4>Poligon – fungsi SWP</h4>${Object.entries(SWP_COL).map(([k, c]) => `<div class="lg"><i style="background:${c};opacity:.6"></i>${esc(k)}</div>`).join('')}`,
     'SWP: pipeline studio Skenario A (output3, 2026); sarana: Studio Perencanaan Wilayah 2026.');
   return [m];
 };
@@ -448,7 +457,7 @@ async function initSW() {
     return `<article class="swpcard"><h3>${esc(p.NAMA_SWP)}</h3><dl>
       <dt>Pusat</dt><dd>${esc(p.PUSAT)}</dd><dt>Fungsi</dt><dd>${esc(p.FUNGSI_UTAMA)}</dd>
       <dt>Luas</dt><dd>${fmt(p.LUAS_HA, 1)} ha</dd></dl>
-      <div style="margin-top:6px"><b style="font-size:13px">Paket di dalamnya:</b><br>${pk.length ? pk.map(r => `<button type="button" class="pk-btn" data-p="${r.p}" data-s="${esc(p.SWP_ID)}">${r.p} Â· ${fmt(r.ha, 1)} ha</button>`).join('') : '<i>â€“</i>'}</div></article>`;
+      <div style="margin-top:6px"><b style="font-size:13px">Paket di dalamnya:</b><br>${pk.length ? pk.map(r => `<button type="button" class="pk-btn" data-p="${r.p}" data-s="${esc(p.SWP_ID)}">${r.p} · ${fmt(r.ha, 1)} ha</button>`).join('') : '<i>–</i>'}</div></article>`;
   }).join('');
   $$('#swpcards .pk-btn').forEach(b => b.onclick = () => goToPaket(b.dataset.p, b.dataset.s));
   $('#swpmini').innerHTML = ws.map(p => `<div><b>${esc(p.NAMA_SWP)}</b>${esc(p.FUNGSI_UTAMA)}</div>`).join('');
@@ -464,7 +473,7 @@ builders.pg = () => {
     m.addLayer({id: 'kec-sel', type: 'line', source: 'batas', filter: ['==', ['get', 'WADMKC'], ''], paint: {'line-color': '#000', 'line-width': 3.5}});
     if (pgSel) pgShow(pgSel);
   });
-  m.on('click', e => { const f = m.queryRenderedFeatures(e.point, {layers: ['pola-fill']})[0]; if (f) new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(f.properties.KODKWS)}</b> ${esc(namaOf(f.properties.KELAS_TAMPIL))}${f.properties.PAKET ? '<br>Paket ' + esc(f.properties.PAKET) + ' Â· ' + fmt(f.properties.LUASHA, 2) + ' ha' : ''}`).addTo(m); });
+  m.on('click', e => { const f = m.queryRenderedFeatures(e.point, {layers: ['pola-fill']})[0]; if (f) new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(f.properties.KODKWS)}</b> ${esc(namaOf(f.properties.KELAS_TAMPIL))}${f.properties.PAKET ? '<br>Paket ' + esc(f.properties.PAKET) + ' · ' + fmt(f.properties.LUASHA, 2) + ' ha' : ''}`).addTo(m); });
   buildInfo('pg', m, 'Peta Lokasi Indikasi Program', lgBase() + lgPola(new Set([...S.legend['Kabupaten Malang'], ...S.legend['Kota Batu']])) + `<div class="lg"><i style="background:none;border:3px solid #000"></i>Lokasi program terpilih</div>`, SRC_POLA + ' Program: tabel indikasi program Bab 14.');
   return [m];
 };
@@ -491,12 +500,12 @@ function renderProg() {
   const list = PROG.filter(ok);
   $('#p-count').textContent = `${list.length} dari ${PROG.length} program`;
   const groups = new Map();
-  list.forEach(p => { const g = `${p.Bagian} â€” ${p.Kelompok}`; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
+  list.forEach(p => { const g = `${p.Bagian} — ${p.Kelompok}`; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); });
   $('#proglist').innerHTML = [...groups].map(([g, ps]) => `<div class="pgroup"><h3>${esc(g)}</h3>${ps.map(p => `
     <button type="button" class="pcard" data-no="${p.No}"><h4>${p.No}. ${esc(p.Program_utama)}</h4>
     <div class="meta">${p.PAKET.length ? p.PAKET.map(k => `<span class="pkt">${k}</span>`).join('') : '<span class="pkt ns">non-spasial</span>'} ${esc(p.Lokasi)}</div>
     <div class="years">${Array.from({length: 10}, (_, i) => 2027 + i).map(y => `<span class="${p.Tahun.includes(y) ? (y <= 2031 ? 'on1' : 'on2') : ''}">${String(y).slice(2)}</span>`).join('')}</div>
-    <div class="meta"><b>Besaran:</b> ${esc(p.Besaran)} Â· <b>Pelaksana:</b> ${esc(p.Instansi_pelaksana)}</div></button>`).join('')}</div>`).join('');
+    <div class="meta"><b>Besaran:</b> ${esc(p.Besaran)} · <b>Pelaksana:</b> ${esc(p.Instansi_pelaksana)}</div></button>`).join('')}</div>`).join('');
   $$('.pcard').forEach(b => b.onclick = () => {
     $$('.pcard.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
     const p = PROG.find(x => x.No === +b.dataset.no); pgShow(p);
@@ -523,9 +532,9 @@ async function initHero() {
   const segs = [['Terkunci (lindung, hutan, KP2B, veto fisik)', tk.ha, '#2E4A2C'], ['Dikendalikan', tk.dikendalikan, '#A0703F'], ['Didorong (boleh berubah bila layak)', tk.didorong, '#A7B88A']];
   $('#lockbar').innerHTML = segs.map(([t, v, c]) => `<div title="${t}" style="width:${v / tot * 100}%;background:${c}"></div>`).join('');
   $('#locklist').innerHTML = segs.map(([t, v, c]) => `<li><i style="background:${c}"></i>${t}: <b>${fmt(v, 1)} ha</b></li>`).join('') +
-    `<li style="margin-top:6px">Termasuk: kawasan lindung ${fmt(tk.lindung, 1)} ha Â· hutan produksi ${fmt(tk.hutan_produksi, 1)} ha Â· KP2B ${fmt(tk.kp2b, 1)} ha</li>`;
+    `<li style="margin-top:6px">Termasuk: kawasan lindung ${fmt(tk.lindung, 1)} ha · hutan produksi ${fmt(tk.hutan_produksi, 1)} ha · KP2B ${fmt(tk.kp2b, 1)} ha</li>`;
   $('#w-pct').textContent = fmt(S.pct_berubah, 2);
-  $('#paketlist').innerHTML = S.per_paket.map(p => `<div><b class="p">${p.k}</b><span>${esc(S.paket_label[p.k] || '')}</span><span><b>${fmt(p.ha, 1)}</b> ha Â· ${p.n} pol.</span></div>`).join('');
+  $('#paketlist').innerHTML = S.per_paket.map(p => `<div><b class="p">${p.k}</b><span>${esc(S.paket_label[p.k] || '')}</span><span><b>${fmt(p.ha, 1)}</b> ha · ${p.n} pol.</span></div>`).join('');
   const setFinal = () => $$('[data-count]').forEach(el => el.textContent = fmt(+el.dataset.val, +el.dataset.dec));
   if (!window.gsap) { setFinal(); return; }
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);

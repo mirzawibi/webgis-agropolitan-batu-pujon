@@ -1,4 +1,4 @@
-﻿"""build_data.py â€” olah data pipeline Skenario A menjadi data web (webgis/data/).
+"""build_data.py — olah data pipeline Skenario A menjadi data web (webgis/data/).
 Jalankan dari folder webgis:  python build_data.py
 Sumber: Output_PolaRuang_2036/03_output (Skenario A, BUKAN SKENARIO_B_revisi) dan Struktur Ruang Perwil.
 """
@@ -191,7 +191,7 @@ codes_e = eks.assign(A=eks.area / 1e4).groupby("KODKWS").A.sum()
 codes_r = r36.groupby("KODKWS").LUAS_GEOM.sum()
 allc = sorted(set(codes_e.index) | set(codes_r.index), key=lambda k: (("/" in k), k))
 neraca = [{"k": k, "nama": NAMA.get(k, NAMA.get(k.split("/")[-1], "")) if "/" not in k else
-           f"Holding zone {k.split('/')[0]} â†’ {k.split('/')[1]}",
+           f"Holding zone {k.split('/')[0]} → {k.split('/')[1]}",
            "eks": round(float(codes_e.get(k, 0)), 2), "r36": round(float(codes_r.get(k, 0)), 2)} for k in allc]
 leg = {}
 for kk, sub in eks.groupby("WADMKK"):
@@ -326,7 +326,7 @@ for r in prog.to_dict("records"):
     pk.discard("P5"); pk.discard("P6")
     kecs = ["Kecamatan " + k.strip() for k in str(r["Kecamatan_dilayani"]).split(",")]
     pk = {p for p in pk if ((kerja.PAKET == p) & kerja.WADMKC.isin(kecs)).any()}
-    aktif = [int(y) for y in yrs if str(r.get(y, "")).strip().lower() in ("v", "x", "1", "âœ“", "true")]
+    aktif = [int(y) for y in yrs if str(r.get(y, "")).strip().lower() in ("v", "x", "1", "✓", "true")]
     progs.append({
         "No": int(r["No"]), "Bagian": r["Bagian"], "Sub_bagian": r.get("Sub_bagian"), "Kelompok": r["Kelompok"],
         "Program_utama": r["Program_utama"], "Lokasi": r["Lokasi"], "Besaran": r["Besaran"],

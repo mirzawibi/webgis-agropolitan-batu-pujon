@@ -144,7 +144,13 @@ const SRC_STR = 'Jaringan & sarana: Studio Perencanaan Wilayah 2026 (turunan jar
 const maps = {}; // key -> {list:[map], el}
 const builders = {};
 const near = {};
-function destroy(key) { (maps[key]?.list || []).forEach(m => m.remove()); delete maps[key]; }
+function destroy(key) {
+  if (key === 'pr') { mapL = mapR = null; closeSheet(); }
+  if (key === 'st') mapST = null;
+  if (key === 'sw') { mapSW = null; if (flowRAF) { cancelAnimationFrame(flowRAF); flowRAF = null; } }
+  if (key === 'pg') mapPG = null;
+  (maps[key]?.list || []).forEach(m => m.remove()); delete maps[key];
+}
 function ensure(key) {
   if (maps[key]) return;
   const need = key === 'pr' ? 2 : 1;

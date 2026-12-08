@@ -168,7 +168,14 @@ function watchMaps() {
     const key = e.target.dataset.key; near[key] = e.isIntersecting;
     if (e.isIntersecting) ensure(key);
   }), {rootMargin: '250px 0px'});
-  [['pr', '#pr-wrap'], ['st', '#st-wrap'], ['sw', '#sw-wrap'], ['pg', '#pg-wrap']].forEach(([k, s]) => { const el = $(s); el.dataset.key = k; io.observe(el); });
+  const wraps = [['pr', '#pr-wrap'], ['st', '#st-wrap'], ['sw', '#sw-wrap'], ['pg', '#pg-wrap']].map(([k, s]) => { const el = $(s); el.dataset.key = k; io.observe(el); return [k, el]; });
+  // cadangan bila IntersectionObserver tidak terpicu: cek posisi saat gulir
+  let t = null;
+  const check = () => { t = null; const H = innerHeight;
+    for (const [k, el] of wraps) { const r = el.getBoundingClientRect(); if (r.bottom > -250 && r.top < H + 250) { ensure(k); break; } } };
+  addEventListener('scroll', () => { if (!t) t = setTimeout(check, 150); }, {passive: true});
+  addEventListener('hashchange', () => setTimeout(check, 300));
+  setTimeout(check, 300);
 }
 
 /* ================= F2 POLA RUANG ================= */

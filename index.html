@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebGIS Agropolitan Sapi Perah Batu–Pujon</title>
+<meta name="description" content="Perbandingan pola ruang RTRW berlaku dan rencana pola ruang 2036 kawasan agropolitan sapi perah Kota Batu–Kecamatan Pujon (usulan studio).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav" aria-label="Navigasi seksi">
+  <a href="#beranda" class="brand">Agropolitan Batu–Pujon</a>
+  <div class="navlinks">
+    <a href="#beranda" data-sec="beranda"><span class="ni">⌂</span><span>Beranda</span></a>
+    <a href="#pola-ruang" data-sec="pola-ruang"><span class="ni">⇆</span><span>Pola ruang</span></a>
+    <a href="#struktur" data-sec="struktur"><span class="ni">⋔</span><span>Struktur</span></a>
+    <a href="#swp" data-sec="swp"><span class="ni">◎</span><span>SWP</span></a>
+    <a href="#program" data-sec="program"><span class="ni">☰</span><span>Program</span></a>
+    <a href="#tentang" data-sec="tentang"><span class="ni">i</span><span>Tentang</span></a>
+  </div>
+</nav>
+
+<main>
+<!-- ============================ BERANDA -->
+<section id="beranda" class="sec">
+  <div class="hero">
+    <svg id="hero-svg" class="hero-svg" aria-hidden="true"><path id="hero-path"/></svg>
+    <div class="hero-text">
+      <p class="eyebrow">Usulan studio · Peninjauan Kembali RTRW</p>
+      <h1>Agropolitan Sapi Perah<br>Kota Batu–Kecamatan Pujon</h1>
+      <p class="lead">Apa yang berubah dari pola ruang RTRW berlaku ke rencana pola ruang 2036, mengapa, dan seberapa besar.</p>
+      <div class="counters">
+        <div class="ctr"><b data-count="total_ha" data-dec="1">0</b><span>ha luas wilayah</span></div>
+        <div class="ctr"><b data-count="ha_berubah" data-dec="1">0</b><span>ha diusulkan berubah</span></div>
+        <div class="ctr"><b data-count="n_berubah" data-dec="0">0</b><span>poligon berubah</span></div>
+        <div class="ctr"><b data-count="n_swp" data-dec="0">0</b><span>SWP agropolitan</span></div>
+      </div>
+      <div class="hero-btns">
+        <a class="btn primary" href="#pola-ruang">Langsung ke peta</a>
+        <a class="btn ghost" href="#b-terkunci">Baca ceritanya ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <article class="card reveal" id="b-terkunci">
+      <h2>Wilayah yang terkunci</h2>
+      <p class="big"><b id="t-pct">–</b>% <small>(<span id="t-ha">–</span> ha)</small></p>
+      <p>Kawasan lindung, hutan, dan Kawasan Pertanian Pangan Berkelanjutan (KP2B) <b>tidak boleh berubah</b>. Perubahan hanya dicari di sisa lahan budi daya yang secara fisik layak.</p>
+      <div class="lockbar" id="lockbar"></div>
+      <ul class="locklist" id="locklist"></ul>
+    </article>
+
+    <article class="card reveal">
+      <h2>Rantai susu hulu–hilir</h2>
+      <p>Perubahan pola ruang menopang satu rantai: dari kandang sampai ke pasar dan wisata.</p>
+      <ol class="chain" id="chain">
+        <li><svg viewBox="0 0 48 48"><path d="M6 22 24 8l18 14v18H6z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 40V28h12v12" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>Kandang</b><span>Peternakan rakyat (P-4)</span></li>
+        <li><svg viewBox="0 0 48 48"><rect x="14" y="10" width="20" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 20h20" stroke="currentColor" stroke-width="3"/></svg><b>Pos penampungan</b><span>MCU / pos susu</span></li>
+        <li><svg viewBox="0 0 48 48"><circle cx="17" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="31" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 40c2-8 8-12 11-12s9 4 11 12M24 40c2-8 6-12 7-12s9 4 11 12" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>Koperasi</b><span>KUD / SAE Pujon</span></li>
+        <li><svg viewBox="0 0 48 48"><path d="M8 40V22l10 6v-6l10 6v-6l12 6v12z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M34 22V8h4v16" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>Pengolahan</b><span>Industri susu (KPI)</span></li>
+        <li><svg viewBox="0 0 48 48"><path d="M8 18h32l-3 22H11z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 18c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="currentColor" stroke-width="3"/></svg><b>Pasar &amp; wisata</b><span>Perdagangan (K), agrowisata (W)</span></li>
+      </ol>
+    </article>
+
+    <article class="card reveal">
+      <h2>Empat SWP agropolitan</h2>
+      <p>Setiap kecamatan menjadi satu Sub-Wilayah Pengembangan (SWP) dengan peran berbeda dalam rantai susu.</p>
+      <div class="swpmini" id="swpmini"></div>
+    </article>
+
+    <article class="card reveal">
+      <h2>Apa yang berubah</h2>
+      <p>Hanya <b id="w-pct">–</b>% wilayah yang diusulkan berubah, dikelompokkan dalam paket perubahan:</p>
+      <div class="paketlist" id="paketlist"></div>
+      <a class="btn primary" href="#pola-ruang">Lihat perubahan</a>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ POLA RUANG -->
+<section id="pola-ruang" class="sec mapsec">
+  <header class="sechead">
+    <h2>Pola ruang: berlaku vs rencana 2036</h2>
+    <p>Geser penggeser untuk membandingkan. Ketuk poligon untuk membaca alasan perubahannya.</p>
+  </header>
+  <div class="toolbar">
+    <label class="switch"><input type="checkbox" id="only-change"><span>Hanya perubahan</span></label>
+    <div class="chips" id="chips"></div>
+    <button class="btn small" id="btn-3d-pr" type="button">Pratinjau 3D satelit</button>
+  </div>
+  <div class="mapwrap swipe" id="pr-wrap">
+    <div class="activate" data-for="pr">Ketuk untuk mengaktifkan peta</div>
+    <div id="map-l" class="map"></div>
+    <div id="map-r" class="map"></div>
+    <div class="swipe-line" id="swipe-line"><span class="swipe-tag l">Berlaku</span><span class="swipe-tag r">2036</span></div>
+    <input type="range" id="swipe" min="0" max="100" value="50" step="0.1" aria-label="Penggeser perbandingan peta">
+    <div class="infopeta" data-map="pr"></div>
+  </div>
+  <aside class="sheet" id="sheet" aria-live="polite">
+    <div class="sheet-handle" id="sheet-handle"><span></span></div>
+    <button class="sheet-x" id="sheet-x" aria-label="Tutup kartu">×</button>
+    <div class="sheet-body" id="sheet-body"></div>
+  </aside>
+
+  <div class="panel" id="panel-angka">
+    <div class="kpi">
+      <div><b id="k-ha">–</b><span>ha berubah</span></div>
+      <div><b id="k-pct">–</b><span>% wilayah</span></div>
+      <div><b id="k-n">–</b><span>poligon</span></div>
+    </div>
+    <div class="charts">
+      <div class="chartbox"><h3>Per paket (ha)</h3><div id="ch-paket" class="chart"></div></div>
+      <div class="chartbox"><h3>Per kecamatan (ha)</h3><div id="ch-kec" class="chart"></div></div>
+      <div class="chartbox wide"><h3>Kelas semula → usulan (ha)</h3><div id="ch-sankey" class="chart tall"></div></div>
+    </div>
+    <details class="neraca">
+      <summary>Neraca luas per KODKWS (berlaku vs 2036)</summary>
+      <div class="tablewrap"><table id="tb-neraca"><thead><tr><th>Kode</th><th>Kelas</th><th>Berlaku (ha)</th><th>2036 (ha)</th><th>Selisih</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================ STRUKTUR -->
+<section id="struktur" class="sec mapsec">
+  <header class="sechead">
+    <h2>Struktur ruang</h2>
+    <p class="badge">Struktur ruang usulan studio (turunan jaringan jalan)</p>
+  </header>
+  <div class="toolbar wrap">
+    <div class="layers" id="st-layers">
+      <label class="switch"><input type="checkbox" data-lyr="jalan" checked><span>Jalan</span></label>
+      <label class="switch"><input type="checkbox" data-lyr="limbah"><span>Sanitasi &amp; limbah ternak</span></label>
+      <label class="switch"><input type="checkbox" data-lyr="airbersih"><span>Air bersih</span></label>
+      <label class="switch"><input type="checkbox" data-lyr="listrik"><span>Listrik</span></label>
+      <label class="switch"><input type="checkbox" data-lyr="drainase"><span>Drainase</span></label>
+    </div>
+    <label class="range">Opasitas pola ruang 2036 <input type="range" id="st-op" min="0" max="100" value="30"></label>
+    <div class="btnrow"><button class="btn small" id="st-reset" type="button">Kembali ke tampilan awal</button>
+    <button class="btn small" id="btn-3d-st" type="button">Pratinjau 3D satelit</button></div>
+  </div>
+  <div class="chips small" id="st-kelas"></div>
+  <div class="mapwrap" id="st-wrap">
+    <div class="activate" data-for="st">Ketuk untuk mengaktifkan peta</div>
+    <div id="map-st" class="map"></div>
+    <div class="infopeta" data-map="st"></div>
+  </div>
+</section>
+
+<!-- ============================ SWP -->
+<section id="swp" class="sec mapsec">
+  <header class="sechead">
+    <h2>SWP agropolitan dan aliran susu</h2>
+    <p class="badge warn">SWP hipotesis — batas kecamatan</p>
+  </header>
+  <div class="toolbar"><button class="btn small" id="flow-btn" type="button">Jeda aliran</button></div>
+  <div class="mapwrap" id="sw-wrap">
+    <div class="activate" data-for="sw">Ketuk untuk mengaktifkan peta</div>
+    <div id="map-sw" class="map"></div>
+    <div class="infopeta" data-map="sw"></div>
+  </div>
+  <div class="swpcards" id="swpcards"></div>
+  <article class="card concept">
+    <h3>Konsep agropolitan hulu–hilir</h3>
+    <svg viewBox="0 0 800 170" role="img" aria-label="Diagram konsep: Pujon produksi inti, Bumiaji produksi dan agrowisata, Batu distribusi dan pemasaran, Junrejo pengolahan dan wisata edukasi">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6B4A2F"/></marker></defs>
+      <g font-family="Plus Jakarta Sans, Arial" text-anchor="middle">
+        <g><rect x="10" y="30" width="170" height="100" rx="14" fill="#2E4A2C"/><text x="95" y="70" fill="#F5EFE3" font-size="20" font-weight="700">Pujon</text><text x="95" y="98" fill="#F5EFE3" font-size="14">Produksi inti</text></g>
+        <g><rect x="215" y="30" width="170" height="100" rx="14" fill="#5E7D3A"/><text x="300" y="70" fill="#F5EFE3" font-size="20" font-weight="700">Bumiaji</text><text x="300" y="98" fill="#F5EFE3" font-size="14">Produksi + agrowisata</text></g>
+        <g><rect x="420" y="30" width="170" height="100" rx="14" fill="#A0703F"/><text x="505" y="70" fill="#fff" font-size="20" font-weight="700">Batu</text><text x="505" y="98" fill="#fff" font-size="14">Distribusi–pemasaran</text></g>
+        <g><rect x="625" y="30" width="165" height="100" rx="14" fill="#6B4A2F"/><text x="707" y="70" fill="#F5EFE3" font-size="20" font-weight="700">Junrejo</text><text x="707" y="98" fill="#F5EFE3" font-size="14">Pengolahan + edukasi</text></g>
+        <path d="M182 80h30M387 80h30M592 80h30" stroke="#6B4A2F" stroke-width="3" marker-end="url(#ar)"/>
+        <text x="400" y="160" fill="#3B2A1E" font-size="13">hulu (produksi) ───────────────────────────── hilir (olah, jual, wisata)</text>
+      </g>
+    </svg>
+  </article>
+</section>
+
+<!-- ============================ PROGRAM -->
+<section id="program" class="sec">
+  <header class="sechead">
+    <h2>Indikasi program 2027–2036</h2>
+    <p>Tahap I = 2027–2031, Tahap II = 2032–2036. Ketuk program untuk melihat lokasinya di peta.</p>
+  </header>
+  <div class="toolbar wrap">
+    <label class="sel">Kecamatan <select id="f-kec"><option value="">Semua</option><option>Pujon</option><option>Bumiaji</option><option>Batu</option><option>Junrejo</option></select></label>
+    <label class="sel">Paket <select id="f-paket"><option value="">Semua</option></select></label>
+    <label class="sel">Tahap <select id="f-tahap"><option value="">Semua</option><option value="1">Tahap I (2027–2031)</option><option value="2">Tahap II (2032–2036)</option></select></label>
+    <span class="count" id="p-count"></span>
+  </div>
+  <div class="progwrap">
+    <div class="proglist" id="proglist"></div>
+    <div class="progmap">
+      <div class="mapwrap small" id="pg-wrap">
+        <div class="activate" data-for="pg">Ketuk untuk mengaktifkan peta</div>
+        <div id="map-pg" class="map"></div>
+        <div class="infopeta" data-map="pg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TENTANG -->
+<section id="tentang" class="sec">
+  <header class="sechead"><h2>Tentang situs ini</h2></header>
+  <div class="about">
+    <article class="card">
+      <h3>Catatan status</h3>
+      <ul class="notes">
+        <li>Usulan studio untuk Peninjauan Kembali RTRW, <b>bukan RTRW berlaku</b>.</li>
+        <li>Data Kota Batu sementara (SHP 2019).</li>
+        <li>Batas administrasi bersifat indikatif.</li>
+        <li>SWP masih hipotesis.</li>
+      </ul>
+      <h3>Metode singkat</h3>
+      <p>Pola ruang berlaku (Output 1) disusun dari GDB RTRW Kabupaten Malang 2024 untuk Pujon dan SHP 2019 untuk Kota Batu, dikodekan menurut Permen ATR/BPN 14/2021. Kawasan lindung, hutan, dan KP2B dikunci. Sisa lahan budi daya dinilai dengan kemampuan lahan (C2), kesesuaian tiga fungsi peternakan, pengolahan, dan wisata (C3), serta kendala lereng dan longsor (C4). Poligon yang lolos kriteria tiap paket diusulkan sebagai <i>holding zone</i> menuju kelas baru pada tahap 2031 atau 2036. Situs ini hanya menampilkan hasil pipeline tersebut; tidak ada analisis yang dihitung ulang.</p>
+    </article>
+    <article class="card">
+      <h3>Sumber data</h3>
+      <table class="src">
+        <tr><th>Data</th><th>Sumber</th><th>Skala</th><th>Tahun</th></tr>
+        <tr><td>Pola ruang Pujon</td><td>GDB RTRW Kab. Malang</td><td>1:50.000</td><td>2024</td></tr>
+        <tr><td>Pola ruang Kota Batu</td><td>SHP RTRW Kota Batu (sementara)</td><td>1:25.000</td><td>2019</td></tr>
+        <tr><td>Rencana pola ruang 2036, SWP</td><td>Pipeline studio (Skenario A)</td><td>1:50.000 / 1:25.000</td><td>2026</td></tr>
+        <tr><td>Jaringan &amp; sarana</td><td>Studio Perencanaan Wilayah (turunan OSM)</td><td>–</td><td>2026</td></tr>
+        <tr><td>Fisik (lereng, AKL, rawan bencana)</td><td>Raster Perwil, InaRISK BNPB</td><td>100 m</td><td>2026</td></tr>
+        <tr><td>Citra satelit (3D)</td><td>Esri, Maxar, Earthstar Geographics</td><td>–</td><td>–</td></tr>
+        <tr><td>Relief (3D)</td><td>AWS Terrain Tiles (Terrarium)</td><td>–</td><td>–</td></tr>
+      </table>
+    </article>
+    <article class="card qr">
+      <h3>Buka di ponsel</h3>
+      <img src="qr.png" alt="Kode QR ke alamat situs" width="220" height="220" onerror="this.style.display='none'">
+      <p class="url" id="site-url"></p>
+    </article>
+  </div>
+  <footer class="foot">Situs presentasi studio · data diolah dari pipeline Skenario A · simbologi Permen ATR/BPN 14/2021 Lampiran VII</footer>
+</section>
+</main>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

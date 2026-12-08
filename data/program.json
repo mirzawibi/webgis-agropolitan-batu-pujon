@@ -1,0 +1,893 @@
+[
+{
+"No": 1,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "1. Perwujudan Kawasan Lindung",
+"Kelompok": "i. Kawasan Lindung dan Rawan Bencana",
+"Program_utama": "Pemantauan dan Pengendalian Kawasan Lindung (Luas Tetap)",
+"Lokasi": "Seluruh wilayah (Kec. Pujon, Bumiaji, Batu, Junrejo)",
+"Besaran": "23.651 ha kawasan lindung & hutan",
+"Kode_pola_ruang": "HL, THR, HP, PS",
+"Instansi_pelaksana": "Dinas Kehutanan Prov. Jatim/KPH Perhutani; DLH Kota Batu; DLH Kab. Malang",
+"Sumber_pembiayaan": "APBN; APBD Provinsi Jatim; APBD Kota Batu; APBD Kab. Malang",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji",
+"Batu",
+"Junrejo"
+],
+"Dasar": "Perda RTRW Malang & Batu",
+"PAKET": []
+},
+{
+"No": 2,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "1. Perwujudan Kawasan Lindung",
+"Kelompok": "i. Kawasan Lindung dan Rawan Bencana",
+"Program_utama": "Konservasi Lahan Budi Daya Terkendala Fisik (Lereng >40% / Longsor Tinggi)",
+"Lokasi": "Kec. Batu 68,3 ha; Kec. Bumiaji 87,7 ha; Kec. Junrejo 8,0 ha; Kec. Pujon 134,7 ha",
+"Besaran": "298,7 ha (dari 298,7 ha lahan terkendala fisik)",
+"Kode_pola_ruang": "KUZ P-1/P-2/P-3 + KRB_03",
+"Instansi_pelaksana": "DLH; BPDAS Brantas; Dinas Pertanian dan Ketahanan Pangan Kota Batu; Dinas Pertanian Kab. Malang; BPBD",
+"Sumber_pembiayaan": "APBN (BPDAS); APBD Kota Batu; APBD Kab. Malang",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji",
+"Batu",
+"Junrejo"
+],
+"Dasar": "Perda Malang Ps 116(5); Perda Batu Ps 77; 12.2 butir 8",
+"PAKET": []
+},
+{
+"No": 3,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "1. Perwujudan Kawasan Lindung",
+"Kelompok": "i. Kawasan Lindung dan Rawan Bencana",
+"Program_utama": "Pengendalian Permukiman Eksisting di KRB Tinggi Pujon",
+"Lokasi": "Kec. Pujon (PK/PD dalam KRB_03 Resiko Tinggi)",
+"Besaran": "57,0 ha PK/PD",
+"Kode_pola_ruang": "KUZ PK/PD + KRB_03",
+"Instansi_pelaksana": "BPBD Kab. Malang; Dinas PUPR Kab. Malang",
+"Sumber_pembiayaan": "APBD Kab. Malang; APBN (BNPB)",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "Perda Malang Ps 116(5)",
+"PAKET": []
+},
+{
+"No": 4,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pengadaan Lahan dan DED Kawasan Peternakan Terpadu Pujon (Tahap I)",
+"Lokasi": "Kec. Pujon (Ngroto, Pandesari)",
+"Besaran": "42,19 ha",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Peternakan Kab. Malang; Koperasi SAE Pujon",
+"Sumber_pembiayaan": "APBD Kab. Malang; APBN (Kementan)",
+"Tahun": [
+2027,
+2028
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "Bab 10 neraca sapi; 12.2 P1",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 5,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pembangunan Kandang Komunal dan Fasilitas Kawasan Peternakan Pujon (Tahap I)",
+"Lokasi": "Kec. Pujon (Ngroto, Pandesari)",
+"Besaran": "kapasitas +11.893 ekor (42,19 ha)",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Peternakan Kab. Malang; Koperasi SAE Pujon",
+"Sumber_pembiayaan": "APBD Kab. Malang; APBN (Kementan); Swasta/CSR; Swadaya KUD/Koperasi",
+"Tahun": [
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "Permentan 41/2009; Perda Malang Ps 121 / Perda Batu Ps 68(4)",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 6,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pengadaan Lahan dan DED Kawasan Peternakan Terpadu Pujon (Tahap II)",
+"Lokasi": "Kec. Pujon (Madiredo, Ngabab)",
+"Besaran": "17,95 ha",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Peternakan Kab. Malang; Koperasi SAE Pujon",
+"Sumber_pembiayaan": "APBD Kab. Malang; APBN (Kementan)",
+"Tahun": [
+2031,
+2032
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "Bab 10 neraca sapi; 12.2 P1",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 7,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pembangunan Kandang Komunal dan Fasilitas Kawasan Peternakan Pujon (Tahap II)",
+"Lokasi": "Kec. Pujon (Madiredo, Ngabab)",
+"Besaran": "kapasitas +9.172 ekor (17,95 ha)",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Peternakan Kab. Malang; Koperasi SAE Pujon",
+"Sumber_pembiayaan": "APBD Kab. Malang; APBN (Kementan); Swasta/CSR; Swadaya KUD/Koperasi",
+"Tahun": [
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "Permentan 41/2009; Perda Malang Ps 121 / Perda Batu Ps 68(4)",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 8,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Relokasi Bertahap Kandang Rakyat ke Kawasan Peternakan Terpadu Pujon",
+"Lokasi": "Kec. Pujon (Madiredo, Ngabab, Ngroto, Pandesari)",
+"Besaran": "30% sapi eksisting (2031) -> 50% (2036); 21.065 ekor komunal 2036",
+"Kode_pola_ruang": "PK/PD/R -> P-4",
+"Instansi_pelaksana": "Dinas Peternakan Kab. Malang; Koperasi SAE Pujon",
+"Sumber_pembiayaan": "APBD Kab. Malang; Dana Desa",
+"Tahun": [
+2029,
+2030,
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "porsi_relokasi_komunal [KEPUTUSAN TIM]",
+"PAKET": []
+},
+{
+"No": 9,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pengadaan Lahan dan DED Kawasan Peternakan Terpadu Bumiaji (Tahap I)",
+"Lokasi": "Kec. Bumiaji (Giripurno)",
+"Besaran": "5,79 ha",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Pertanian dan Ketahanan Pangan Kota Batu; KUD Batu",
+"Sumber_pembiayaan": "APBD Kota Batu; APBN (Kementan)",
+"Tahun": [
+2027,
+2028
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "Bab 10 neraca sapi; 12.2 P2",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 10,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pembangunan Kandang Komunal dan Fasilitas Kawasan Peternakan Bumiaji (Tahap I)",
+"Lokasi": "Kec. Bumiaji (Giripurno)",
+"Besaran": "kapasitas +1.159 ekor (5,79 ha)",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Pertanian dan Ketahanan Pangan Kota Batu; KUD Batu",
+"Sumber_pembiayaan": "APBD Kota Batu; APBN (Kementan); Swasta/CSR; Swadaya KUD/Koperasi",
+"Tahun": [
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "Permentan 41/2009; Perda Malang Ps 121 / Perda Batu Ps 68(4)",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 11,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pengadaan Lahan dan DED Kawasan Peternakan Terpadu Bumiaji (Tahap II)",
+"Lokasi": "Kec. Bumiaji (Gunungsari)",
+"Besaran": "4,42 ha",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Pertanian dan Ketahanan Pangan Kota Batu; KUD Batu",
+"Sumber_pembiayaan": "APBD Kota Batu; APBN (Kementan)",
+"Tahun": [
+2031,
+2032
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "Bab 10 neraca sapi; 12.2 P2",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 12,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Pembangunan Kandang Komunal dan Fasilitas Kawasan Peternakan Bumiaji (Tahap II)",
+"Lokasi": "Kec. Bumiaji (Gunungsari)",
+"Besaran": "kapasitas +883 ekor (4,42 ha)",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "Dinas Pertanian dan Ketahanan Pangan Kota Batu; KUD Batu",
+"Sumber_pembiayaan": "APBD Kota Batu; APBN (Kementan); Swasta/CSR; Swadaya KUD/Koperasi",
+"Tahun": [
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "Permentan 41/2009; Perda Malang Ps 121 / Perda Batu Ps 68(4)",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 13,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Relokasi Bertahap Kandang Rakyat ke Kawasan Peternakan Terpadu Bumiaji",
+"Lokasi": "Kec. Bumiaji (Giripurno, Gunungsari)",
+"Besaran": "30% sapi eksisting (2031) -> 50% (2036); 2.042 ekor komunal 2036",
+"Kode_pola_ruang": "PK/PD/R -> P-4",
+"Instansi_pelaksana": "Dinas Pertanian dan Ketahanan Pangan Kota Batu; KUD Batu",
+"Sumber_pembiayaan": "APBD Kota Batu; Dana Desa",
+"Tahun": [
+2029,
+2030,
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "porsi_relokasi_komunal [KEPUTUSAN TIM]",
+"PAKET": []
+},
+{
+"No": 14,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "i. Kawasan Peternakan (P-4) - Hulu/Produksi",
+"Program_utama": "Penyediaan Prasarana Dasar Kawasan Peternakan",
+"Lokasi": "Kec. Bumiaji (Giripurno, Gunungsari); Kec. Pujon (Madiredo, Ngabab, Ngroto, Pandesari)",
+"Besaran": "air ternak maks 43,0 L/detik (2036)",
+"Kode_pola_ruang": "*/P-4",
+"Instansi_pelaksana": "DPUPR Kota Batu; Dinas PUPR Kab. Malang; Perumda Air Minum; PLN",
+"Sumber_pembiayaan": "APBD Kota Batu; APBD Kab. Malang; APBN (PUPR)",
+"Tahun": [
+2028,
+2029,
+2030,
+2031,
+2032,
+2033,
+2034
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji"
+],
+"Dasar": "Bab 7.7",
+"PAKET": [
+"P1",
+"P2"
+]
+},
+{
+"No": 15,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "ii. Kawasan Peruntukan Industri (KPI) - Pengolahan",
+"Program_utama": "Perluasan KPI Agroindustri Susu Pujon",
+"Lokasi": "Kec. Pujon (Ngroto)",
+"Besaran": "8,80 ha",
+"Kode_pola_ruang": "P-1/KPI",
+"Instansi_pelaksana": "Dinas Perindustrian dan Perdagangan Kab. Malang; DPMPTSP",
+"Sumber_pembiayaan": "APBD Kab. Malang; Swasta; Koperasi SAE Pujon",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji"
+],
+"Dasar": "Perda Malang Ps 36, 119; 12.2 P3",
+"PAKET": [
+"P3"
+]
+},
+{
+"No": 16,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "ii. Kawasan Peruntukan Industri (KPI) - Pengolahan",
+"Program_utama": "Penetapan KPI Pabrik Susu KUD Batu (Beji)",
+"Lokasi": "Kec. Junrejo (Beji)",
+"Besaran": "16,32 ha",
+"Kode_pola_ruang": "K/KPI",
+"Instansi_pelaksana": "DPMPTSP Kota Batu; Dinas Perindustrian dan Perdagangan Kota Batu; DLH Kota Batu",
+"Sumber_pembiayaan": "APBD Kota Batu; KUD Batu",
+"Tahun": [
+2027,
+2028
+],
+"Kecamatan_dilayani": [
+"Junrejo",
+"Pujon",
+"Bumiaji"
+],
+"Dasar": "12.2 P3 (penetapan fungsi eksisting)",
+"PAKET": [
+"P3"
+]
+},
+{
+"No": 17,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iii. Kawasan Pariwisata (W) - Wisata Susu & Agrowisata",
+"Program_utama": "Pengembangan Kawasan Wisata Susu/Agrowisata Gunungsari (Brau)",
+"Lokasi": "Kec. Bumiaji, simpul Gunungsari (Brau) (tapak terdekat desa Gunungsari)",
+"Besaran": "58,92 ha",
+"Kode_pola_ruang": "P-2/W",
+"Instansi_pelaksana": "Dinas Pariwisata; Pokdarwis/BUMDes",
+"Sumber_pembiayaan": "APBD Kota Batu; Dana Desa/BUMDes; Swasta",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "12.2 P4; C3c >= 3,1; radius simpul 1 km",
+"PAKET": [
+"P4"
+]
+},
+{
+"No": 18,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iii. Kawasan Pariwisata (W) - Wisata Susu & Agrowisata",
+"Program_utama": "Pengembangan Kawasan Wisata Susu/Agrowisata Sumberbrantas",
+"Lokasi": "Kec. Bumiaji, simpul Sumberbrantas (tapak terdekat desa Sumberbrantas)",
+"Besaran": "1,84 ha",
+"Kode_pola_ruang": "P-2/W",
+"Instansi_pelaksana": "Dinas Pariwisata; Pokdarwis/BUMDes",
+"Sumber_pembiayaan": "APBD Kota Batu; Dana Desa/BUMDes; Swasta",
+"Tahun": [
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "12.2 P4; C3c >= 3,1; radius simpul 1 km",
+"PAKET": [
+"P4"
+]
+},
+{
+"No": 19,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iii. Kawasan Pariwisata (W) - Wisata Susu & Agrowisata",
+"Program_utama": "Pengembangan Kawasan Wisata Susu/Agrowisata Tulungrejo",
+"Lokasi": "Kec. Bumiaji, simpul Tulungrejo (tapak terdekat desa Tulungrejo)",
+"Besaran": "113,74 ha",
+"Kode_pola_ruang": "P-2/W",
+"Instansi_pelaksana": "Dinas Pariwisata; Pokdarwis/BUMDes",
+"Sumber_pembiayaan": "APBD Kota Batu; Dana Desa/BUMDes; Swasta",
+"Tahun": [
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Bumiaji"
+],
+"Dasar": "12.2 P4; C3c >= 3,1; radius simpul 1 km",
+"PAKET": [
+"P4"
+]
+},
+{
+"No": 20,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iii. Kawasan Pariwisata (W) - Wisata Susu & Agrowisata",
+"Program_utama": "Pengembangan Kawasan Wisata Susu/Agrowisata Beji",
+"Lokasi": "Kec. Junrejo, simpul Beji (tapak terdekat desa Beji)",
+"Besaran": "5,42 ha",
+"Kode_pola_ruang": "P-2/W",
+"Instansi_pelaksana": "Dinas Pariwisata; Pokdarwis/BUMDes",
+"Sumber_pembiayaan": "APBD Kota Batu; Dana Desa/BUMDes; Swasta",
+"Tahun": [
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Junrejo"
+],
+"Dasar": "12.2 P4; C3c >= 3,1; radius simpul 1 km",
+"PAKET": [
+"P4"
+]
+},
+{
+"No": 21,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iii. Kawasan Pariwisata (W) - Wisata Susu & Agrowisata",
+"Program_utama": "Pengembangan Kawasan Wisata Susu/Agrowisata Pandesari",
+"Lokasi": "Kec. Pujon, simpul Pandesari (tapak terdekat desa Pandesari)",
+"Besaran": "7,15 ha",
+"Kode_pola_ruang": "P-2/W",
+"Instansi_pelaksana": "Dinas Pariwisata; Pokdarwis/BUMDes",
+"Sumber_pembiayaan": "APBD Kab. Malang; Dana Desa/BUMDes; Swasta",
+"Tahun": [
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "12.2 P4; C3c >= 3,1; radius simpul 1 km",
+"PAKET": [
+"P4"
+]
+},
+{
+"No": 22,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iii. Kawasan Pariwisata (W) - Wisata Susu & Agrowisata",
+"Program_utama": "Pengembangan Kawasan Wisata Susu/Agrowisata Pujon Kidul",
+"Lokasi": "Kec. Pujon, simpul Pujon Kidul (tapak terdekat desa Pandesari)",
+"Besaran": "10,22 ha",
+"Kode_pola_ruang": "P-2/W",
+"Instansi_pelaksana": "Dinas Pariwisata; Pokdarwis/BUMDes",
+"Sumber_pembiayaan": "APBD Kab. Malang; Dana Desa/BUMDes; Swasta",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "12.2 P4; C3c >= 3,1; radius simpul 1 km",
+"PAKET": [
+"P4"
+]
+},
+{
+"No": 23,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iv. Kawasan Perdagangan dan Jasa (K) - Pemasaran & Distribusi",
+"Program_utama": "Pengembangan Pusat Perdagangan dan Jasa Agropolitan Pasar Batu",
+"Lokasi": "Kec. Batu, simpul Pasar Batu (tapak terdekat desa Sisir, Temas)",
+"Besaran": "45,93 ha",
+"Kode_pola_ruang": "R/K, P-2/K",
+"Instansi_pelaksana": "Dinas Koperasi, Usaha Mikro dan Perdagangan Kota Batu; DPMPTSP",
+"Sumber_pembiayaan": "APBD Kota Batu; Swasta; Koperasi",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Batu",
+"Bumiaji",
+"Junrejo",
+"Pujon"
+],
+"Dasar": "12.2 P6a; Perda Batu 7/2022 Ps 7",
+"PAKET": [
+"P6a"
+]
+},
+{
+"No": 24,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iv. Kawasan Perdagangan dan Jasa (K) - Pemasaran & Distribusi",
+"Program_utama": "Pengembangan Pusat Perdagangan dan Jasa Agropolitan Temas",
+"Lokasi": "Kec. Batu, simpul Temas (tapak terdekat desa Temas)",
+"Besaran": "5,84 ha",
+"Kode_pola_ruang": "R/K, P-2/K",
+"Instansi_pelaksana": "Dinas Koperasi, Usaha Mikro dan Perdagangan Kota Batu; DPMPTSP",
+"Sumber_pembiayaan": "APBD Kota Batu; Swasta; Koperasi",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Batu",
+"Bumiaji",
+"Junrejo",
+"Pujon"
+],
+"Dasar": "12.2 P6a; Perda Batu 7/2022 Ps 7",
+"PAKET": [
+"P6a"
+]
+},
+{
+"No": 25,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iv. Kawasan Perdagangan dan Jasa (K) - Pemasaran & Distribusi",
+"Program_utama": "Pengembangan Pusat Perdagangan dan Jasa Agropolitan Punten",
+"Lokasi": "Kec. Bumiaji, simpul Punten (tapak terdekat desa Punten)",
+"Besaran": "20,51 ha",
+"Kode_pola_ruang": "R/K, P-2/K",
+"Instansi_pelaksana": "Dinas Koperasi, Usaha Mikro dan Perdagangan Kota Batu; DPMPTSP",
+"Sumber_pembiayaan": "APBD Kota Batu; Swasta; Koperasi",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Batu",
+"Bumiaji",
+"Junrejo",
+"Pujon"
+],
+"Dasar": "12.2 P6a; Perda Batu 7/2022 Ps 7",
+"PAKET": [
+"P6a"
+]
+},
+{
+"No": 26,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iv. Kawasan Perdagangan dan Jasa (K) - Pemasaran & Distribusi",
+"Program_utama": "Pengembangan Pusat Perdagangan dan Jasa Agropolitan Dadaprejo",
+"Lokasi": "Kec. Junrejo, simpul Dadaprejo (tapak terdekat desa Dadaprejo, Mojorejo)",
+"Besaran": "17,91 ha",
+"Kode_pola_ruang": "R/K, P-2/K",
+"Instansi_pelaksana": "Dinas Koperasi, Usaha Mikro dan Perdagangan Kota Batu; DPMPTSP",
+"Sumber_pembiayaan": "APBD Kota Batu; Swasta; Koperasi",
+"Tahun": [
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Batu",
+"Bumiaji",
+"Junrejo",
+"Pujon"
+],
+"Dasar": "12.2 P6a; Perda Batu 7/2022 Ps 7",
+"PAKET": [
+"P6a"
+]
+},
+{
+"No": 27,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "iv. Kawasan Perdagangan dan Jasa (K) - Pemasaran & Distribusi",
+"Program_utama": "Penguatan Perdagangan dan Jasa di Perkotaan Pujon (tanpa kelas K baru)",
+"Lokasi": "Kec. Pujon (PPK Perkotaan Pujon, Pujon Lor)",
+"Besaran": "-",
+"Kode_pola_ruang": "KUZ PK",
+"Instansi_pelaksana": "Dinas Perindustrian dan Perdagangan Kab. Malang",
+"Sumber_pembiayaan": "APBD Kab. Malang; Swasta",
+"Tahun": [
+2028,
+2029,
+2030,
+2031
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "Permen ATR/BPN 14/2021 Tab. IV.4",
+"PAKET": []
+},
+{
+"No": 28,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "v. Kawasan Pertanian dan Hijauan Pakan",
+"Program_utama": "Pengendalian Alih Fungsi Lahan Pertanian",
+"Lokasi": "Seluruh wilayah",
+"Besaran": "KP2B 2.469 ha tetap; lahan pertanian dialihkan 268 ha ke P-4 & W (holding zone)",
+"Kode_pola_ruang": "P-1, P-2",
+"Instansi_pelaksana": "Dinas Pertanian dan Ketahanan Pangan Kota Batu; Dinas Pertanian Kab. Malang; Kantor Pertanahan",
+"Sumber_pembiayaan": "APBD Kota Batu; APBD Kab. Malang",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji",
+"Batu",
+"Junrejo"
+],
+"Dasar": "UU 41/2009 (LP2B); 10_cek_pembatas_konversi",
+"PAKET": []
+},
+{
+"No": 29,
+"Bagian": "B. RENCANA POLA RUANG WILAYAH",
+"Sub_bagian": "2. Perwujudan Kawasan Budi Daya",
+"Kelompok": "v. Kawasan Pertanian dan Hijauan Pakan",
+"Program_utama": "Penyediaan Hijauan Makanan Ternak (HMT)",
+"Lokasi": "Kec. Pujon (seluruh desa sentra); Kec. Bumiaji (HP & P-2)",
+"Besaran": "defisit pakan Pujon ± 1.227 ha (2036)",
+"Kode_pola_ruang": "P-2, P-4, HP (KUZ)",
+"Instansi_pelaksana": "Dinas Peternakan Kab. Malang; Dinas Pertanian dan Ketahanan Pangan Kota Batu; Perhutani/KPH",
+"Sumber_pembiayaan": "APBD Kab. Malang; APBD Kota Batu; APBN (KLHK, perhutanan sosial); Koperasi",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji"
+],
+"Dasar": "10_cek_pembatas_konversi",
+"PAKET": []
+},
+{
+"No": 30,
+"Bagian": "C. PERWUJUDAN KAWASAN STRATEGIS DAN KELEMBAGAAN",
+"Sub_bagian": "1. Regulasi dan Kelembagaan Pola Ruang",
+"Kelompok": "i. Penetapan dan Pengelolaan",
+"Program_utama": "Usulan Peninjauan Kembali RTRW Memuat Holding Zone 2031/2036",
+"Lokasi": "Seluruh wilayah",
+"Besaran": "382,9 ha holding zone",
+"Kode_pola_ruang": "semua paket",
+"Instansi_pelaksana": "Bappeda Kota Batu; Bappeda Kab. Malang; Kantor Pertanahan",
+"Sumber_pembiayaan": "APBD Kota Batu; APBD Kab. Malang",
+"Tahun": [
+2027,
+2028
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji",
+"Batu",
+"Junrejo"
+],
+"Dasar": "12.2; 12.4b",
+"PAKET": [
+"P1",
+"P2",
+"P3",
+"P4",
+"P6a"
+]
+},
+{
+"No": 31,
+"Bagian": "C. PERWUJUDAN KAWASAN STRATEGIS DAN KELEMBAGAAN",
+"Sub_bagian": "1. Regulasi dan Kelembagaan Pola Ruang",
+"Kelompok": "i. Penetapan dan Pengelolaan",
+"Program_utama": "Penyusunan RDTR Perkotaan Pujon",
+"Lokasi": "Kec. Pujon (PPK Perkotaan Pujon)",
+"Besaran": "1 dokumen RDTR",
+"Kode_pola_ruang": "RDTR",
+"Instansi_pelaksana": "Dinas PUPR Kab. Malang; Kantor Pertanahan",
+"Sumber_pembiayaan": "APBD Kab. Malang; APBN (ATR/BPN)",
+"Tahun": [
+2027,
+2028
+],
+"Kecamatan_dilayani": [
+"Pujon"
+],
+"Dasar": "Indikasi program RTRW Malang",
+"PAKET": []
+},
+{
+"No": 32,
+"Bagian": "C. PERWUJUDAN KAWASAN STRATEGIS DAN KELEMBAGAAN",
+"Sub_bagian": "1. Regulasi dan Kelembagaan Pola Ruang",
+"Kelompok": "i. Penetapan dan Pengelolaan",
+"Program_utama": "Penetapan Rantai Susu dalam KSK Agropolitan Kota Batu",
+"Lokasi": "Kec. Bumiaji, Batu, Junrejo",
+"Besaran": "1 KSK",
+"Kode_pola_ruang": "KSK",
+"Instansi_pelaksana": "Bappeda Kota Batu",
+"Sumber_pembiayaan": "APBD Kota Batu",
+"Tahun": [
+2027,
+2028,
+2029
+],
+"Kecamatan_dilayani": [
+"Bumiaji",
+"Batu",
+"Junrejo"
+],
+"Dasar": "F9",
+"PAKET": []
+},
+{
+"No": 33,
+"Bagian": "C. PERWUJUDAN KAWASAN STRATEGIS DAN KELEMBAGAAN",
+"Sub_bagian": "1. Regulasi dan Kelembagaan Pola Ruang",
+"Kelompok": "i. Penetapan dan Pengelolaan",
+"Program_utama": "Kelembagaan Pengelola Kawasan Agropolitan Lintas Daerah",
+"Lokasi": "Seluruh wilayah",
+"Besaran": "1 forum",
+"Kode_pola_ruang": "-",
+"Instansi_pelaksana": "Bappeda Kota Batu; Bappeda Kab. Malang; Dinas Koperasi dan UMKM",
+"Sumber_pembiayaan": "APBD Kota Batu; APBD Kab. Malang",
+"Tahun": [
+2027,
+2028,
+2029,
+2030,
+2031,
+2032,
+2033,
+2034,
+2035,
+2036
+],
+"Kecamatan_dilayani": [
+"Pujon",
+"Bumiaji",
+"Batu",
+"Junrejo"
+],
+"Dasar": "UU 26/2007 Ps 51; LAPDAL",
+"PAKET": []
+}
+]

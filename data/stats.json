@@ -1,0 +1,570 @@
+{
+ "total_ha": 35223.5,
+ "luas_geom": 35223.5,
+ "ha_berubah": 382.96,
+ "pct_berubah": 1.087,
+ "n_berubah": 73,
+ "n_swp": 4,
+ "per_paket": [
+  {
+   "k": "P1",
+   "ha": 60.14,
+   "n": 13
+  },
+  {
+   "k": "P2",
+   "ha": 10.21,
+   "n": 2
+  },
+  {
+   "k": "P3",
+   "ha": 25.12,
+   "n": 2
+  },
+  {
+   "k": "P4",
+   "ha": 197.31,
+   "n": 24
+  },
+  {
+   "k": "P6a",
+   "ha": 90.18,
+   "n": 32
+  }
+ ],
+ "per_kecamatan": [
+  {
+   "k": "Kecamatan Batu",
+   "ha": 51.76,
+   "n": 14
+  },
+  {
+   "k": "Kecamatan Bumiaji",
+   "ha": 205.23,
+   "n": 32
+  },
+  {
+   "k": "Kecamatan Junrejo",
+   "ha": 39.66,
+   "n": 11
+  },
+  {
+   "k": "Kecamatan Pujon",
+   "ha": 86.3,
+   "n": 16
+  }
+ ],
+ "per_swp": [
+  {
+   "k": "SWP I",
+   "ha": 86.3,
+   "n": 16
+  },
+  {
+   "k": "SWP II",
+   "ha": 205.23,
+   "n": 32
+  },
+  {
+   "k": "SWP III",
+   "ha": 51.76,
+   "n": 14
+  },
+  {
+   "k": "SWP IV",
+   "ha": 39.66,
+   "n": 11
+  }
+ ],
+ "per_paket_tahap": [
+  {
+   "k": "P1 2031",
+   "ha": 42.19,
+   "n": 10
+  },
+  {
+   "k": "P1 2036",
+   "ha": 17.95,
+   "n": 3
+  },
+  {
+   "k": "P2 2031",
+   "ha": 5.79,
+   "n": 1
+  },
+  {
+   "k": "P2 2036",
+   "ha": 4.42,
+   "n": 1
+  },
+  {
+   "k": "P3 2031",
+   "ha": 25.12,
+   "n": 2
+  },
+  {
+   "k": "P4 2031",
+   "ha": 69.14,
+   "n": 9
+  },
+  {
+   "k": "P4 2036",
+   "ha": 128.16,
+   "n": 15
+  },
+  {
+   "k": "P6a 2031",
+   "ha": 72.27,
+   "n": 24
+  },
+  {
+   "k": "P6a 2036",
+   "ha": 17.91,
+   "n": 8
+  }
+ ],
+ "per_swp_paket": [
+  {
+   "p": "P1",
+   "swp": "SWP I",
+   "ha": 60.14,
+   "n": 13
+  },
+  {
+   "p": "P2",
+   "swp": "SWP II",
+   "ha": 10.21,
+   "n": 2
+  },
+  {
+   "p": "P3",
+   "swp": "SWP I",
+   "ha": 8.8,
+   "n": 1
+  },
+  {
+   "p": "P3",
+   "swp": "SWP IV",
+   "ha": 16.32,
+   "n": 1
+  },
+  {
+   "p": "P4",
+   "swp": "SWP I",
+   "ha": 17.37,
+   "n": 2
+  },
+  {
+   "p": "P4",
+   "swp": "SWP II",
+   "ha": 174.52,
+   "n": 20
+  },
+  {
+   "p": "P4",
+   "swp": "SWP IV",
+   "ha": 5.42,
+   "n": 2
+  },
+  {
+   "p": "P6a",
+   "swp": "SWP II",
+   "ha": 20.51,
+   "n": 10
+  },
+  {
+   "p": "P6a",
+   "swp": "SWP III",
+   "ha": 51.76,
+   "n": 14
+  },
+  {
+   "p": "P6a",
+   "swp": "SWP IV",
+   "ha": 17.91,
+   "n": 8
+  }
+ ],
+ "per_paket_kec": [
+  {
+   "p": "P1",
+   "kec": "Kecamatan Pujon",
+   "ha": 60.14
+  },
+  {
+   "p": "P2",
+   "kec": "Kecamatan Bumiaji",
+   "ha": 10.21
+  },
+  {
+   "p": "P3",
+   "kec": "Kecamatan Junrejo",
+   "ha": 16.32
+  },
+  {
+   "p": "P3",
+   "kec": "Kecamatan Pujon",
+   "ha": 8.8
+  },
+  {
+   "p": "P4",
+   "kec": "Kecamatan Bumiaji",
+   "ha": 174.52
+  },
+  {
+   "p": "P4",
+   "kec": "Kecamatan Junrejo",
+   "ha": 5.42
+  },
+  {
+   "p": "P4",
+   "kec": "Kecamatan Pujon",
+   "ha": 17.37
+  },
+  {
+   "p": "P6a",
+   "kec": "Kecamatan Batu",
+   "ha": 51.76
+  },
+  {
+   "p": "P6a",
+   "kec": "Kecamatan Bumiaji",
+   "ha": 20.51
+  },
+  {
+   "p": "P6a",
+   "kec": "Kecamatan Junrejo",
+   "ha": 17.91
+  }
+ ],
+ "sankey": [
+  {
+   "p": "P1",
+   "s": "P-1",
+   "t": "P-4",
+   "ha": 8.92
+  },
+  {
+   "p": "P1",
+   "s": "P-2",
+   "t": "P-4",
+   "ha": 42.4
+  },
+  {
+   "p": "P1",
+   "s": "P-3",
+   "t": "P-4",
+   "ha": 8.81
+  },
+  {
+   "p": "P2",
+   "s": "P-2",
+   "t": "P-4",
+   "ha": 10.21
+  },
+  {
+   "p": "P3",
+   "s": "K",
+   "t": "KPI",
+   "ha": 16.32
+  },
+  {
+   "p": "P3",
+   "s": "P-1",
+   "t": "KPI",
+   "ha": 8.8
+  },
+  {
+   "p": "P4",
+   "s": "P-2",
+   "t": "W",
+   "ha": 197.31
+  },
+  {
+   "p": "P6a",
+   "s": "P-2",
+   "t": "K",
+   "ha": 8.22
+  },
+  {
+   "p": "P6a",
+   "s": "R",
+   "t": "K",
+   "ha": 81.96
+  }
+ ],
+ "neraca": [
+  {
+   "k": "EB",
+   "nama": "Tempat Evakuasi Bencana",
+   "eks": 0.99,
+   "r36": 0.99
+  },
+  {
+   "k": "FUS",
+   "nama": "Kawasan Fasilitas Umum dan Fasilitas Sosial",
+   "eks": 243.1,
+   "r36": 243.1
+  },
+  {
+   "k": "HK",
+   "nama": "Kawasan Pertahanan dan Keamanan",
+   "eks": 65.95,
+   "r36": 65.95
+  },
+  {
+   "k": "HL",
+   "nama": "Kawasan Hutan Lindung",
+   "eks": 9095.54,
+   "r36": 9095.54
+  },
+  {
+   "k": "HP",
+   "nama": "Kawasan Hutan Produksi Tetap",
+   "eks": 6574.82,
+   "r36": 6574.82
+  },
+  {
+   "k": "IK-2",
+   "nama": "Kawasan Perikanan Budi Daya",
+   "eks": 3.15,
+   "r36": 3.15
+  },
+  {
+   "k": "IR*",
+   "nama": "Kawasan Infrastruktur Perkotaan (sementara)",
+   "eks": 9.21,
+   "r36": 9.21
+  },
+  {
+   "k": "K",
+   "nama": "Kawasan Perdagangan dan Jasa",
+   "eks": 510.67,
+   "r36": 494.35
+  },
+  {
+   "k": "K*",
+   "nama": "Kawasan Perdagangan dan Jasa (sementara)",
+   "eks": 3.35,
+   "r36": 3.35
+  },
+  {
+   "k": "KPI",
+   "nama": "Kawasan Peruntukan Industri",
+   "eks": 21.87,
+   "r36": 21.87
+  },
+  {
+   "k": "KT",
+   "nama": "Kawasan Perkantoran",
+   "eks": 52.34,
+   "r36": 52.34
+  },
+  {
+   "k": "P-1",
+   "nama": "Kawasan Tanaman Pangan",
+   "eks": 2734.66,
+   "r36": 2716.94
+  },
+  {
+   "k": "P-2",
+   "nama": "Kawasan Hortikultura",
+   "eks": 3488.71,
+   "r36": 3230.56
+  },
+  {
+   "k": "P-3",
+   "nama": "Kawasan Perkebunan",
+   "eks": 170.26,
+   "r36": 161.45
+  },
+  {
+   "k": "P-4",
+   "nama": "Kawasan Peternakan",
+   "eks": 42.57,
+   "r36": 42.57
+  },
+  {
+   "k": "PD",
+   "nama": "Kawasan Permukiman Perdesaan",
+   "eks": 295.97,
+   "r36": 295.97
+  },
+  {
+   "k": "PK",
+   "nama": "Kawasan Permukiman Perkotaan",
+   "eks": 600.55,
+   "r36": 600.55
+  },
+  {
+   "k": "PS",
+   "nama": "Kawasan Perlindungan Setempat",
+   "eks": 701.07,
+   "r36": 701.07
+  },
+  {
+   "k": "R",
+   "nama": "Kawasan Perumahan",
+   "eks": 2879.19,
+   "r36": 2797.23
+  },
+  {
+   "k": "RTH*",
+   "nama": "Ruang Terbuka Hijau (sementara)",
+   "eks": 6.91,
+   "r36": 6.91
+  },
+  {
+   "k": "RTH-2",
+   "nama": "Taman Kota",
+   "eks": 5.2,
+   "r36": 5.2
+  },
+  {
+   "k": "RTH-7",
+   "nama": "Pemakaman",
+   "eks": 75.56,
+   "r36": 75.56
+  },
+  {
+   "k": "RTNH",
+   "nama": "Kawasan Ruang Terbuka Non Hijau",
+   "eks": 0.48,
+   "r36": 0.48
+  },
+  {
+   "k": "THR",
+   "nama": "Taman Hutan Raya",
+   "eks": 7192.05,
+   "r36": 7192.05
+  },
+  {
+   "k": "TR",
+   "nama": "Kawasan Transportasi",
+   "eks": 0.94,
+   "r36": 0.94
+  },
+  {
+   "k": "W",
+   "nama": "Kawasan Pariwisata",
+   "eks": 448.39,
+   "r36": 448.39
+  },
+  {
+   "k": "K/KPI",
+   "nama": "Holding zone K â†’ KPI",
+   "eks": 0.0,
+   "r36": 16.32
+  },
+  {
+   "k": "P-1/KPI",
+   "nama": "Holding zone P-1 â†’ KPI",
+   "eks": 0.0,
+   "r36": 8.8
+  },
+  {
+   "k": "P-1/P-4",
+   "nama": "Holding zone P-1 â†’ P-4",
+   "eks": 0.0,
+   "r36": 8.92
+  },
+  {
+   "k": "P-2/K",
+   "nama": "Holding zone P-2 â†’ K",
+   "eks": 0.0,
+   "r36": 8.22
+  },
+  {
+   "k": "P-2/P-4",
+   "nama": "Holding zone P-2 â†’ P-4",
+   "eks": 0.0,
+   "r36": 52.61
+  },
+  {
+   "k": "P-2/W",
+   "nama": "Holding zone P-2 â†’ W",
+   "eks": 0.0,
+   "r36": 197.31
+  },
+  {
+   "k": "P-3/P-4",
+   "nama": "Holding zone P-3 â†’ P-4",
+   "eks": 0.0,
+   "r36": 8.81
+  },
+  {
+   "k": "R/K",
+   "nama": "Holding zone R â†’ K",
+   "eks": 0.0,
+   "r36": 81.96
+  }
+ ],
+ "legend": {
+  "Kabupaten Malang": [
+   "HL",
+   "HP",
+   "KPI",
+   "P-1",
+   "P-2",
+   "P-3",
+   "P-4",
+   "PD",
+   "PK",
+   "THR",
+   "W"
+  ],
+  "Kota Batu": [
+   "EB",
+   "FUS",
+   "HK",
+   "HL",
+   "HP",
+   "IK-2",
+   "IR*",
+   "K",
+   "K*",
+   "KPI",
+   "KT",
+   "P-1",
+   "P-2",
+   "P-4",
+   "PS",
+   "R",
+   "RTH*",
+   "RTH-2",
+   "RTH-7",
+   "RTNH",
+   "THR",
+   "TR",
+   "W"
+  ]
+ },
+ "paket_label": {
+  "P1": "Peternakan terpadu Pujon (→ P-4)",
+  "P2": "Peternakan Bumiaji (→ P-4)",
+  "P3": "Industri pengolahan susu (→ KPI)",
+  "P4": "Agrowisata susu (→ W)",
+  "P6a": "Simpul perdagangan & jasa susu (→ K)"
+ },
+ "terkunci": {
+  "ha": 27152.4,
+  "dikendalikan": 426.9,
+  "didorong": 7644.1,
+  "pct": 77.1,
+  "lindung": 17076.3,
+  "hutan_produksi": 6574.8,
+  "kp2b": 2469.2
+ },
+ "svg_box": [
+  0,
+  0,
+  1000,
+  1003
+ ],
+ "bounds": [
+  112.37965,
+  -7.94721,
+  112.59574,
+  -7.73258
+ ]
+}

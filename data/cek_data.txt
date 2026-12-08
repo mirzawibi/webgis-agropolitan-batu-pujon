@@ -1,0 +1,22 @@
+Total luas eksisting=35223.50 ha, 2036=35223.50 ha, acuan 35223.5 -> OK
+Poligon BERUBAH=1: 73; baris tabel kerja: 73 -> OK
+eksisting: coverage_is_valid=True; tumpang tindih=0.0000 ha; lubang dalam asli=121 -> setelah=218; luas union asli=35223.50 ha, setelah=35223.55 ha
+rencana2036: coverage_is_valid=True; tumpang tindih=-0.0000 ha; lubang dalam asli=145 -> setelah=477; luas union asli=35223.50 ha, setelah=35223.55 ha
+eksisting.geojson: 3416 fitur, 3.44 MB OK
+rencana2036.geojson: 3477 fitur, 3.67 MB OK
+batas.geojson: 4 fitur, 0.08 MB OK
+wilayah.geojson: 1 fitur, 0.05 MB OK
+Statistik: 382.96 ha berubah (1.087%), 73 poligon; selisih dengan SUM(LUASHA) tabel kerja = -0.0003 ha
+swp.geojson: 14 fitur, 0.08 MB OK
+SWP: 4 poligon; titik pusat dari layer swp_pusat (4); simpul susu 6
+jalan.geojson: 8858 fitur, 2.07 MB OK
+limbah.geojson: 2 fitur, 0.89 MB OK
+airbersih.geojson: 4 fitur, 0.93 MB OK
+listrik.geojson: 5 fitur, 0.93 MB OK
+drainase.geojson: 4 fitur, 0.93 MB OK
+sarana.geojson: 33 fitur, 0.01 MB OK
+Sarana: 48 titik -> 33 setelah buang duplikat (<50 m, nama sama); kelas: Koperasi=7, Pos Penampungan Susu (MCU)=5, Rumah Susu=4, Peternakan=4, Wisata Susu=4, Perdagangan & Jasa=3, Pengolahan Susu=2, UMKM/Produk Olahan=2, Wisata & Rekreasi=1, Pasar Hewan=1
+Pos_Penampungan non-susu (titik evakuasi) dibuang: 15
+aliran.geojson: 4 fitur, 0.00 MB OK
+Program: 33 baris CSV -> 33 kartu; dengan PAKET: 22
+Ukuran total data: 13.13 MB

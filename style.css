@@ -211,5 +211,10 @@ td.pos{color:#2E4A2C;font-weight:700}td.neg{color:#8a2b0f;font-weight:700}
 .url{word-break:break-all;font-weight:700}
 .foot{margin-top:24px;font-size:13px;color:var(--kopi);text-align:center}
 
+@media (max-width:820px){
+  #st-kelas,.layers{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;max-width:100%}
+  #st-kelas .chip,.layers .switch{flex:none}
+  .sec{padding:24px 16px 32px}
+}
 .reveal{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}

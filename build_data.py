@@ -324,6 +324,8 @@ for r in prog.to_dict("records"):
         elif kode in usul_paket:
             pk.update(usul_paket[kode])
     pk.discard("P5"); pk.discard("P6")
+    kecs = ["Kecamatan " + k.strip() for k in str(r["Kecamatan_dilayani"]).split(",")]
+    pk = {p for p in pk if ((kerja.PAKET == p) & kerja.WADMKC.isin(kecs)).any()}
     aktif = [int(y) for y in yrs if str(r.get(y, "")).strip().lower() in ("v", "x", "1", "âœ“", "true")]
     progs.append({
         "No": int(r["No"]), "Bagian": r["Bagian"], "Sub_bagian": r.get("Sub_bagian"), "Kelompok": r["Kelompok"],
